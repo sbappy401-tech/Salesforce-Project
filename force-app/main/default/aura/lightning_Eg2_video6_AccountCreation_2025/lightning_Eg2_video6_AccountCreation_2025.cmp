@@ -1,0 +1,5 @@
+<aura:component controller="cl_video6_AccountCreation" >
+    
+    <lightning:button label="Save" onclick="{!c.savemeee}"/>
+	
+</aura:component>

@@ -1,0 +1,104 @@
+<template>
+
+    <lightning-card title="Create Property" icon-name="standard:household">
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Saving..." size="medium"></lightning-spinner>
+        </template>
+
+        <div class="slds-p-around_large">
+
+<lightning-layout multiple-rows>
+
+                <lightning-layout-item size="6" padding="around-small">
+    <lightning-input label="Property Name" value={propertyName} onchange={handlePropertyName} required> </lightning-input>
+</lightning-layout-item>
+
+<lightning-layout-item size="6" padding="around-small">
+ <lightning-combobox label="Property Type" value={propertyType} options={propertyTypeOptions} onchange={handlePropertyType}
+                        required></lightning-combobox>
+</lightning-layout-item>
+
+<lightning-layout-item size="12" padding="around-small">
+    <lightning-textarea label="Address" value={address} onchange={handleAddress} required></lightning-textarea>
+</lightning-layout-item>
+
+<lightning-layout-item size="6" padding="around-small">
+    <lightning-input label="City" value={city} onchange={handleCity} required> </lightning-input>
+</lightning-layout-item>
+
+<lightning-layout-item size="6" padding="around-small">
+    <lightning-input label="State" value={state} onchange={handleState} required> </lightning-input>
+</lightning-layout-item>
+
+<lightning-layout-item size="6" padding="around-small">
+    <lightning-input label="Postal Code" value={postalCode} onchange={handlePostalCode} required></lightning-input>
+</lightning-layout-item>
+              
+<lightning-layout-item size="6" padding="around-small">
+    <lightning-input label="Country" value={country} onchange={handleCountry} required></lightning-input>
+</lightning-layout-item>
+
+
+<lightning-layout-item size="6" padding="around-small">
+    <lightning-input type="number" label="Rent" value={rent} onchange={handleRent} required> </lightning-input>
+</lightning-layout-item>
+
+<lightning-layout-item size="6" padding="around-small">
+    <lightning-combobox label="Property Status" value={propertyStatus} options={statusOptions} onchange={handleStatus} required>
+    </lightning-combobox>
+</lightning-layout-item>
+
+<lightning-layout-item size="6" padding="around-small">
+    <lightning-combobox label="Furnishing Status" value={furnishingStatus} options={furnishingOptions} onchange={handleFurnishing}></lightning-combobox>
+</lightning-layout-item>
+
+<lightning-layout-item size="12" padding="around-small">
+    <lightning-textarea label="Description" value={description} onchange={handleDescription} required></lightning-textarea>
+</lightning-layout-item>
+
+</lightning-layout>
+<br/>
+<div class="uploadBox">
+<label class="slds-form-element__label">
+   <abbr class="slds-required">*</abbr>
+     Upload Property Images
+  </label>
+
+<input type="file" multiple  accept="image/*" onchange={handleFiles} />
+</div>
+
+<template if:true={selectedFiles.length}>
+
+    <br/>
+
+<lightning-card title="Selected Images">
+
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+    <thead>
+    <tr>
+    <th>Image Name</th>
+     <th>Size (KB)</th>
+     </tr>
+
+    </thead>
+       <tbody>
+    <template for:each={selectedFiles} for:item="file">
+     <tr key={file.name}>
+     <td>{file.name}</td>
+    <td>{file.size}</td>
+     </tr>
+   </template>
+   </tbody>
+   </table>
+    </lightning-card>
+    </template>
+     <br/>
+    <div class="buttonSection">
+    <lightning-button variant="neutral" label="Reset" onclick={handleReset}></lightning-button>
+     &nbsp;
+  <lightning-button variant="brand" label="Save Property" onclick={saveProperty}></lightning-button>
+  </div>
+  </div></lightning-card>
+
+</template>

@@ -1,0 +1,5 @@
+<aura:component >
+	<lightning:card title="Event is fired">
+        <lightning:button label="Submit" onclick="{!c.firemee}"/>
+    </lightning:card>
+</aura:component>

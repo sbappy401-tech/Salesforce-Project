@@ -1,0 +1,19 @@
+<aura:component controller="Cl_vidoe12_SearchAccDisplayConOpp">
+    <aura:attribute name="accname" type="String"/>
+    <aura:attribute name="accinds" type="String"/>
+    
+    <aura:registerEvent name="completewastey" type="c:LE_video12_Event_AccSearchConOppDisplay"/>
+    
+    <lightning:card title="Account Search">
+        <lightning:input label="Enter the Account Name" value="{!v.accname}"/>
+        <lightning:input label="Enter the Account Industry" value="{!v.accinds}"/>
+        
+        <aura:set attribute="actions">
+            <lightning:button label="Search" variant="success" onclick="{!c.searchme}"/>
+             <lightning:button label="Clear" variant="destructive" onclick="{!c.clearme}"/>
+        </aura:set>
+    
+    </lightning:card>
+    
+	
+</aura:component>

@@ -1,0 +1,24 @@
+<aura:component >
+    <aura:attribute name="myfnds" type="List" default="['sagar','hussain','Rajesh','Sampath','Rupom','Bikramjeet']"/>
+    <aura:attribute name="cts" type="Set" default="['CHN','BNG','KOL','DEL','KAN','MUM','AMV','CHN']"/>
+    <aura:attribute name ="age" type="Integer[]" default="[10,20,30,40,50,60,70]"/>
+    
+    <lightning:layout>
+        <lightning:layoutitem size="4">
+            <aura:iteration items="{!v.myfnds}" var="f">
+             <p>{!f}</p>
+            </aura:iteration>
+        </lightning:layoutitem>
+        <lightning:layoutitem size="4">
+            <aura:iteration items="{!v.cts}" var="ct">
+                <p>{!ct}</p>
+            </aura:iteration>
+        </lightning:layoutitem>
+        <lightning:layoutitem size="4">
+           <aura:iteration items="{!v.age}" var="ag">
+             <p>{!ag}</p>
+            </aura:iteration>
+        </lightning:layoutitem>
+    
+    </lightning:layout>
+</aura:component>

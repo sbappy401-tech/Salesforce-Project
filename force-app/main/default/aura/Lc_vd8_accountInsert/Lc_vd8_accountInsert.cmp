@@ -1,0 +1,5 @@
+<aura:component controller="cl_vd8_AccountInsert">
+    
+    <lightning:button label="Submit" onclick="{!c.insertme}"/>
+	
+</aura:component>

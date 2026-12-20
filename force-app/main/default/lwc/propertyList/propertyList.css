@@ -1,0 +1,23 @@
+.slds-card{
+    border-radius:10px;
+}
+
+.footer{
+
+    display:flex;
+   justify-content:space-between;
+   font-weight:bold;
+    margin-top:15px;
+
+}
+
+.pagination{
+    text-align:center;
+    margin-top:20px;
+
+}
+
+lightning-card{
+display:block;
+
+}

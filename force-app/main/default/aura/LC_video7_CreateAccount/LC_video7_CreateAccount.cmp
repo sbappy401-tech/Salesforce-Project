@@ -1,0 +1,48 @@
+<aura:component controller="Cl_video7_CreateAccountPrimitive" >
+    <aura:attribute name="aname" type="string"/>
+    <aura:attribute name="aphone" type="string"/>
+    <aura:attribute name="aind" type="string"/>
+    <aura:attribute name="arat" type="string"/>
+    <aura:attribute name="msg" type="string"/>
+    
+    <lightning:layout>
+     <lightning:layoutitem size="6" padding="around-small">
+         <lightning:card iconName="standard:account">
+              <aura:set attribute="title">
+                <h1>Account</h1>
+                 <p>New Account</p>
+             </aura:set>
+             <aura:set attribute="actions">
+                 <lightning:buttongroup>
+                     <lightning:button label="Save" onclick="{!c.clickme}" variant="success"/>
+                     <lightning:button label="Clear" onclick="{!c.clearme}" variant="destructive"/>
+                 </lightning:buttongroup>
+                 
+             </aura:set>
+             
+              <lightning:input label="Account Name" value="{!v.aname}"/>
+              <lightning:input label="Account Phone" value="{!v.aphone}"/>
+              <lightning:input label="Account Industry" value="{!v.aind}"/>
+              <lightning:input label="Account Rating" value="{!v.arat}"/>             
+         </lightning:card>
+     </lightning:layoutitem>
+        
+      <lightning:layoutitem size="6" padding="around-small">
+          <lightning:card title="standard:account" >
+              <aura:set attribute="title">
+                  <h1>Account</h1><p></p>
+                  <b>{!v.aname}</b>
+              </aura:set>
+              
+              Message              :{!v.msg}<p></p>
+              Account Name         :{!v.aname}<p></p>
+              Account Phone        :{!v.aphone}<p></p>
+              Account Industry     :{!v.aind}<p></p>
+              Account Rating       :{!v.arat}<p></p>
+          
+          </lightning:card>
+     </lightning:layoutitem>  
+    
+    </lightning:layout>
+	
+</aura:component>

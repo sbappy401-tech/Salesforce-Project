@@ -1,0 +1,15 @@
+<apex:page controller="Cl_SendEmaill_UI">
+    <apex:form >
+     <apex:pageBlock title="Email">
+            <apex:pageBlockSection title="Compose and Send Email" columns="1">
+               <apex:inputText label="Enter to Address" value="{!toadd}"/>
+                <apex:inputText label="Enter CC Address" value="{!tocc}"/>
+                <apex:inputText label="Enter Subject" value="{!subject}"/>
+                <apex:inputTextarea label="Enter Plain Text body" value="{!body}" cols="30" rows="10"/>
+                
+                <apex:commandButton value="Send" action="{!sendSEmail}"/>
+            </apex:pageBlockSection>
+          </apex:pageBlock>
+     </apex:form>
+
+</apex:page>

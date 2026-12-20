@@ -1,0 +1,20 @@
+<aura:component >
+    <aura:attribute name="newAcc" type="Account" default="{'SobjectType':'Account'}"/>
+    
+    <aura:registerEvent name="secondy" type="c:LE_video10_componentEvent_AccoutCreate" />
+    
+    <lightning:card title="Account Creation" iconName="standard:account">
+        <aura:set attribute="actions">
+            <lightning:buttongroup>
+                <lightning:button label="Save" onclick="{!c.saveme}" variant="success"/>
+                <lightning:button label="Clear" onclick="{!c.clearme}" variant="destructive"/>
+            </lightning:buttongroup>
+        </aura:set>
+        
+            <lightning:input label="Account Name" value="{!v.newAcc.Name}"/>
+            <lightning:input label="Account Phone" value="{!v.newAcc.Phone}"/>
+            <lightning:input label="Account Rating" value="{!v.newAcc.Rating}"/>
+    
+    </lightning:card>
+	
+</aura:component>

@@ -1,0 +1,45 @@
+<template>
+<lightning-card title="Property List" icon-name="standard:household">
+<template if:true={isLoading}>
+<lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+</template>
+
+<div class="slds-p-around_medium">
+
+<lightning-layout multiple-rows>
+<lightning-layout-item size="4" padding="around-small">
+<lightning-input type="number" label="Maximum Rent" value={maxPrice} onchange={handlePrice}></lightning-input>
+</lightning-layout-item>
+
+<lightning-layout-item size="4" padding="around-small">
+<lightning-combobox label="Availability Status" value={propertyStatus} options={statusOptions} onchange={handleStatus}> </lightning-combobox>
+</lightning-layout-item>
+
+<lightning-layout-item size="4" padding="around-small">
+  <lightning-combobox label="Furnishing Status" value={furnishingStatus} options={furnishingOptions} onchange={handleFurnishing}></lightning-combobox>
+</lightning-layout-item>
+
+ </lightning-layout>
+   <div class="slds-m-top_medium slds-align_absolute-center">
+
+<lightning-button variant="brand"  label="Search" onclick={search}></lightning-button> &nbsp;
+ <lightning-button variant="neutral" label="Reset" onclick={resetFilters}></lightning-button>
+
+   </div><br/>
+
+<lightning-datatable key-field="Id" data={properties}  columns={columns} hide-checkbox-column></lightning-datatable>
+<br/>
+
+<div class="footer">
+ <div>Total Records :<b>{totalRecords}</b> </div>
+<div> Page <b>{pageNumber}</b> of <b>{totalPages}</b></div>
+</div> <br/>
+
+<div class="pagination">
+
+ <lightning-button  label="Previous" onclick={previousPage} disabled={disablePrevious}></lightning-button>
+&nbsp;&nbsp;
+<lightning-button label="Next" onclick={nextPage} disabled={disableNext}></lightning-button>
+</div>
+</div></lightning-card>
+</template>

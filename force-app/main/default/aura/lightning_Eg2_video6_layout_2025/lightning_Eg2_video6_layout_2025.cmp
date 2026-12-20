@@ -1,0 +1,50 @@
+<aura:component >
+	
+    <lightning:layout multipleRows="true">
+    <lightning:layoutitem size="6">
+        <div class="box">
+         hi this is box1
+        </div>
+    </lightning:layoutitem>
+     <lightning:layoutitem size="6">
+        <div class="box2">
+         hi this is box2
+        </div>
+    </lightning:layoutitem> 
+        <lightning:layoutitem size="6">
+        <div class="box">
+         hi this is box2
+        </div>
+    </lightning:layoutitem>   
+        <lightning:layoutitem size="6">
+        <div class="box2">
+         hi this is box2
+        </div>
+    </lightning:layoutitem> 
+        <lightning:layoutitem size="6">
+        <div class="box">
+         hi this is box2
+        </div>
+    </lightning:layoutitem> 
+         <lightning:layoutitem size="4">
+        <div class="box">
+         hi this is box2
+        </div>
+    </lightning:layoutitem> 
+         <lightning:layoutitem size="12">
+        <div class="box2">
+         hi this is box2
+        </div>
+    </lightning:layoutitem> 
+        <lightning:layoutitem size="4">
+        <div class="box">
+         hi this is box2
+        </div>
+    </lightning:layoutitem> 
+        
+        
+        
+    
+    
+    </lightning:layout>
+</aura:component>

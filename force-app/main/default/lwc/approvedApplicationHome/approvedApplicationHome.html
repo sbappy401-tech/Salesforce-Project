@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Completed Leave Applications">
+        <template if:true={leaveApplications}>
+            <lightning-datatable
+                key-field="Id"
+                data={leaveApplications}
+                columns={columns}
+                hide-checkbox-column="true">
+            </lightning-datatable>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </lightning-card>
+</template>

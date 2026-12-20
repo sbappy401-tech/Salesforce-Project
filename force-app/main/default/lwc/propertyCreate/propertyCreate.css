@@ -1,0 +1,42 @@
+.slds-card {
+    border-radius: 10px;
+}
+
+.uploadBox {
+    border: 2px dashed #1589ee;
+    padding: 20px;
+    border-radius: 8px;
+    background: #f3f9ff;
+}
+
+.uploadBox:hover {
+    background: #eef6ff;
+}
+
+.buttonSection {
+    text-align: center;
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+}
+
+th {
+    background: #f3f3f3;
+    font-weight: bold;
+}
+
+td,
+th {
+    padding: 10px;
+    text-align: left;
+}
+
+lightning-card {
+    display: block;
+}
+
+.slds-spinner_container {
+    z-index: 10000;
+}

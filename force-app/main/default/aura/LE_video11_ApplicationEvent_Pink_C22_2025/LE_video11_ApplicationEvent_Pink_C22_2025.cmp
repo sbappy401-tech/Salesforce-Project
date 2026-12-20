@@ -1,0 +1,6 @@
+<aura:component >
+    <aura:handler event="c:LE_video11_ApplicationEvent_2025" action="{!c.showme}"/>
+    
+	<lightning:card title="C22-Pink want to recieve the Event">
+    </lightning:card>
+</aura:component>

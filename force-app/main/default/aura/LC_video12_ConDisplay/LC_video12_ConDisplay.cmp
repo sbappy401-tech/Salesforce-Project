@@ -1,0 +1,12 @@
+<aura:component controller="Cl_vidoe12_SearchAccDisplayConOpp" >
+    <aura:attribute name="data" type="Object"/>
+    <aura:attribute name="col" type="List"/>
+    
+    <aura:handler event="c:LE_video12_Event_AccSearchConOppDisplay" action="{!c.getdata}"/>
+    
+    <lightning:card title="Contact Data" iconName="standard:contact">
+        <lightning:dataTable keyField="id" data="{!v.data}"  columns="{!v.col}" />
+    
+    </lightning:card>
+	
+</aura:component>

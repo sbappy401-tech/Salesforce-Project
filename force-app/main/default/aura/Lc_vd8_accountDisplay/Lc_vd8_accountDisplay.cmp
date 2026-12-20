@@ -1,0 +1,18 @@
+<aura:component controller="cl_vd7_AccountDisplay">
+    <aura:attribute name="acc" type="Account"/>
+    <lightning:card title="Account Display">
+        <lightning:button label="Get" onclick="{!c.getmeee}"/><p></p>
+        
+        ##########################Displaying the Account information%%%%%%%%%%%%%%%%%%%%%%
+        <br/>
+        
+        Account Id            :  {!v.acc.Id} <p></p><br/>
+        Account Name          :  {!v.acc.Name} <p></p><br/>
+        Account Phone         :  {!v.acc.Phone} <p></p><br/>
+        Account Industry      :  {!v.acc.Industry} <p></p><br/>
+        Account Rating        :  {!v.acc.Rating} <p></p><br/>
+        
+    
+    </lightning:card>
+	
+</aura:component>

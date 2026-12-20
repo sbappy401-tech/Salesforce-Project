@@ -1,0 +1,6 @@
+<aura:component >
+	<aura:handler name="Firsty" event="c:LE_video8_componentEvent_2025" action="{!c.callme}"/>
+    
+    <lightning:card title="C21-blue recieve the Event">
+    </lightning:card>
+</aura:component>

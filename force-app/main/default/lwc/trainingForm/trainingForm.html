@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="Training Schedule" icon-name="standard:education">
+<template if:true={trainingDetail}>
+<div class="slds-p-around_medium">
+<p><strong>Employee:</strong> {trainingDetail.Employee__c}</p>
+<p><strong>Training Name:</strong>
+{trainingDetail.Training_Name__c}</p>
+<lightning-datatable
+key-field="Id"
+data={trainingRows}
+columns={columns}
+hide-checkbox-column
+disable-inline-editing>
+</lightning-datatable>
+</div>
+</template>
+<template if:false={trainingDetail}>
+<p class="slds-p-around_medium">Loading training details...</p>
+</template>
+</lightning-card>
+</template>

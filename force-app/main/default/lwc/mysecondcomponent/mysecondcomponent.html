@@ -1,0 +1,38 @@
+<template>
+   <lightning-card>
+    <b>######################Primitive Data Type#################</b><p></p>
+    {age}<p></p>
+    {name}<p></p>
+    {temperature}<p></p>
+
+    <b>****************Array data typed*********</b><p></p>
+    <b>***Way 1 -- Template for each***********</b><p></p>
+
+    <template for:each={cities} for:item=c>
+         <p key={c}>{c}</p>
+   </template>
+   <b> ***********way --- iterate for each*******************</b><p></p>
+   <template iterator:item={cities}>
+       <p key={item.value}>{item.value}</p>
+   </template><p></p>
+
+
+   <b>************Json data type************</b><p></p>
+   Student name:{student.name}<p></p>
+   student age: {student.age}<p></p>
+   student salary:{student.salary}<p></p>
+   student city: {student.city}<p></p>
+
+   <b>************complex Json data type************</b><p></p>
+   <template for:each ={students} for:item=s>
+   <p key={s}>Student name:{s.name}--->student age:{s.age}------> student city:{s.city}</p>
+   </template>
+
+   <b>*******************Data From Get Function*********************</b><p></p>
+    Account Name:{accName}<p></p>
+    Account Phone:{accPhone}<p></p>
+
+
+
+</lightning-card> 
+</template>

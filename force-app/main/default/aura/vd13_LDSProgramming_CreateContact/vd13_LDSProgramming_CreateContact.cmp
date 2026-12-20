@@ -1,0 +1,20 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    <aura:attribute name="con" type="Object"/>
+    <aura:attribute name="newcon" type="Object"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.loadme}"/>
+    
+    <force:recordData aura:id="rec" targetRecord="{!v.newcon}" targetFields="{!v.con}" fields="FirstName,LastName,Phone" mode="EDIT"/>
+    
+    <lightning:card title="LDS-Contact Creation">
+        <lightning:input label="Contact First Name" value="{!v.con.FirstName}"/>
+        <lightning:input label="Contact Last Name" value="{!v.con.LastName}"/>
+        <lightning:input label="Contact Phone" value="{!v.con.Phone}"/>
+        
+        <aura:set attribute="actions">
+            <lightning:button label="savee" onclick="{!c.saveme}"/>
+        </aura:set>
+    
+    </lightning:card>
+	
+</aura:component>

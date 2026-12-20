@@ -1,0 +1,44 @@
+<aura:component >
+    <aura:attribute name="acc" type="Account" default="{sObjectType : 'Account'}"/>
+    <aura:attribute name="con" type="Contact" default="{sObjectType : 'Contact'}"/>
+    
+    <lightning:layout>
+        <lightning:layoutitem size="6" padding="around-small">
+            <lightning:card title="Account Details" iconName="standard:account">
+                <div class="mybox">
+                    <lightning:input label="Enter the Name" value="{!v.acc.Name}"/>
+                    <lightning:input label="Enter the Phone" value="{!v.acc.Phone}"/>
+                    <lightning:input label="Enter the Fax" value="{!v.acc.Fax}"/>
+                    <lightning:input label="Enter the Industry" value="{!v.acc.Industry}"/>
+                    <lightning:input label="Enter the Rating" value="{!v.acc.Rating}"/>
+                    </div>
+                <p></p>
+                <div class="mybox">
+                    <lightning:button label="Save"/>
+                </div>
+                
+                
+    </lightning:card>
+        </lightning:layoutitem>
+        
+        <lightning:layoutitem size="6" padding="around-small">
+            <lightning:card title="Contact Details" iconName="standard:contact">
+                <div class="mybox">
+                    <lightning:input label="Enter the First Name" value="{!v.con.FirstName}"/>
+                    <lightning:input label="Enter the Last Name" value="{!v.con.LastPhone}"/>
+                    <lightning:input label="Enter the Email" value="{!v.con.Email}"/>
+                    
+                </div>
+                <p></p>
+                <div class="mybox">
+                    <lightning:button label="Save"/>
+                </div>
+                 
+            </lightning:card>
+        </lightning:layoutitem>
+    </lightning:layout>
+    
+    
+    
+    
+</aura:component>

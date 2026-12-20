@@ -1,0 +1,11 @@
+<aura:component >
+    <aura:registerEvent name="Firsty"  type="c:LE_video8_componentEvent_2025"/>
+    
+    <aura:handler name="Firsty" event="c:LE_video8_componentEvent_2025" action="{!c.callme}"/>
+    
+	<lightning:card title="C11-Blue- I will fire the Event and recieve the Event">
+        <lightning:button label="Submit" onclick="{!c.firemee}"/>
+    </lightning:card>
+    
+    <c:Lc_video8_componentEvent_c111Pink_2025/>
+</aura:component>

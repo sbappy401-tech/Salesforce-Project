@@ -1,0 +1,4 @@
+<aura:event type="APPLICATION">
+    <aura:attribute name="nm" type="string"/>
+
+</aura:event>

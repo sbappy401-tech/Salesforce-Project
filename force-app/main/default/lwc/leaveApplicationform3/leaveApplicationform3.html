@@ -1,0 +1,55 @@
+<template>
+    <lightning-card title="New Leave Application">
+        <div class="slds-p-around_medium">
+            <lightning-record-edit-form object-api-name="Leave_Application__c" 
+                                        onsuccess={handleSuccess}
+                                        onsubmit={handleSubmit}>
+                <lightning-messages></lightning-messages>
+
+                <!-- Section: Employee Details -->
+                <section class="form-section">
+                    <h2 class="section-title">Employee Details</h2>
+                    <lightning-input-field field-name="Employee_Name__c"></lightning-input-field>
+                    <lightning-input-field field-name="Current_Project__c"></lightning-input-field>
+                </section>
+
+                <!-- Section: Leave Information -->
+                <section class="form-section">
+                    <h2 class="section-title">Leave Information</h2>
+                    <lightning-input-field field-name="Leave_Type__c"></lightning-input-field>
+                    
+                    <!-- Use lightning-input instead of lightning-input-field for date -->
+                    <lightning-input type="date" 
+                                     label="From Date"
+                                     data-field="from"
+                                     onchange={handleDateChange}></lightning-input>
+                    <lightning-input type="date" 
+                                     label="To Date"
+                                     data-field="to"
+                                     onchange={handleDateChange}
+                                     message-when-bad-input="To Date cannot be earlier than From Date"></lightning-input>
+
+                    <!-- Show calculated leave days -->
+                    <lightning-input label="Leave Duration (Days)" value={leaveDays} type="number" readonly></lightning-input>
+
+                    <lightning-input-field field-name="Reason__c"></lightning-input-field>
+                </section>
+
+                <!-- Section: Approval -->
+                <section class="form-section">
+                    <h2 class="section-title">Approval</h2>
+                    <lightning-input-field field-name="Approver__c"></lightning-input-field>
+                    <lightning-input-field field-name="Notes_Links__c"></lightning-input-field>
+                    <lightning-input-field field-name="Description__c"></lightning-input-field>
+                    <lightning-input-field field-name="Status__c"></lightning-input-field>
+                </section>
+
+                <!-- Submit Button -->
+                <div class="slds-m-top_medium">
+                    <lightning-button variant="brand" type="submit" label="Submit"></lightning-button>
+                </div>
+
+            </lightning-record-edit-form>
+        </div>
+    </lightning-card>
+</template>

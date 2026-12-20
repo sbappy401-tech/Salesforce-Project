@@ -1,0 +1,22 @@
+<aura:component >
+	<lightning:card title="LDS Record View Form">
+        <lightning:recordViewForm recordId="001WU00000aYmLsYAK" objectApiName="Account">
+            <lightning:outputField fieldName="Name"/>
+            <lightning:outputField fieldName="Phone"/>
+            <lightning:outputField fieldName="Industry"/>
+            <lightning:outputField fieldName="Sic"/>
+            <lightning:outputField fieldName="Rating"/>
+            <lightning:outputField fieldName="Description"/>
+        </lightning:recordViewForm>
+    </lightning:card>
+    
+  <lightning:card title="LDS Record EditForm">
+      <lightning:recordEditForm recordId="001WU00000aYmLsYAK" objectApiName="Account">
+          <lightning:inputField fieldName="Name"/>
+          <lightning:inputField fieldName="Phone"/>
+          <lightning:inputField fieldName="Industry"/>
+          <lightning:inputField fieldName="Sic"/>
+          <lightning:inputField fieldName="Rating"/>
+      </lightning:recordEditForm>
+  </lightning:card>
+</aura:component>

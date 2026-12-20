@@ -1,0 +1,32 @@
+.THIS.MyHeading 
+{
+    font-size: 40px;
+    color:Tomato;
+    margin-left:400px;
+}
+.THIS.input
+{
+   
+    margin-left:400px;
+}
+.THIS.result 
+{
+    
+    margin-left:400px;
+    font-size: 25px;
+    font-style: italic;
+    color: green;
+}
+.THIS .mycard 
+{
+    padding-right:15px;
+    padding-left:15px;
+}
+    
+.THIS .myinpfield
+{
+    color:blue;
+    font-size:20px;
+    background-color:#0793F0;
+    
+}

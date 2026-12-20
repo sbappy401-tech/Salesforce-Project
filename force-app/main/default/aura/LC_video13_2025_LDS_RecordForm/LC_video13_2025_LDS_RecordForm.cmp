@@ -1,0 +1,19 @@
+<aura:component >
+    <lightning:card title="LDS RecordForm">
+        <lightning:layout>
+          <lightning:layoutItem size="2">
+              <lightning:recordForm recordId="001WU00000aYmLsYAK" objectApiName="Account" layoutType="Full" mode="view"/>
+            </lightning:layoutItem>
+            
+            <lightning:layoutItem size="2">
+              <lightning:recordForm recordId="001WU00000aYmLsYAK" objectApiName="Account" layoutType="Full" mode="Edit"/>
+            </lightning:layoutItem>
+
+            <lightning:layoutItem size="2">
+              <lightning:recordForm recordId="001WU00000aYmLsYAK" objectApiName="Account" layoutType="Full" mode="readonly"/>
+            </lightning:layoutItem>
+        </lightning:layout>
+    
+    </lightning:card>
+	
+</aura:component>

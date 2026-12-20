@@ -1,0 +1,45 @@
+<aura:component >
+    <aura:attribute name="Pri" type="Decimal"/>
+    <aura:attribute name="Int" type="Decimal"/>
+    <aura:attribute name="Term" type="Decimal"/>
+    <aura:attribute name="EmiAmount" type="Decimal"/>
+    
+    <img src="{!$Resource.HDFC_1}" height="150" width="200" />
+    <div class="MyHeading">
+        <h1>Welcome to HDFC Bank</h1>
+    </div>
+    <lightning:layout>
+        <lightning:layoutItem size="8">
+              <div class="input">
+        <Lightning:card title="HDFC EMI Calculator" class="mycard">
+        <Lightning:input label="Enter The Amount" value="{!v.Pri}" class="myinpfield"/>
+        <Lightning:input label="Enter The Interest" value="{!v.Int}" class="myinpfield"/>
+        <Lightning:input label="Enter The Number of Year" value="{!v.Term}" class="myinpfield"/>
+        
+        <aura:set attribute="actions">
+            <Lightning:buttongroup>
+                <Lightning:button label="Calculate" onclick="{!c.clickme}" variant="destructive"></Lightning:button>
+                <lightning:button label="Clear" onclick="{!c.clearme}" variant="success"></lightning:button>
+            </Lightning:buttongroup>
+        </aura:set>
+    </Lightning:card>
+    </div>
+        </lightning:layoutItem>
+        
+        <lightning:layoutItem size="4">
+      <div class="result">
+          <lightning:card title="Monthly Emi Breakdown">
+              Monthly Emi:{!v.EmiAmount}
+          </lightning:card>
+       
+      </div>
+        </lightning:layoutItem>
+   </lightning:layout>
+    
+
+        
+
+    
+    
+    
+</aura:component>

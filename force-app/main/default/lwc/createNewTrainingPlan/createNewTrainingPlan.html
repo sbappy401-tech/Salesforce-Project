@@ -1,0 +1,154 @@
+<template>
+    <lightning-card title="Create New Training Plan" icon-name="standard:education">
+        <div class="slds-p-around_medium">
+
+            <!-- Create / Edit Form -->
+            <lightning-record-edit-form
+                object-api-name="Training__c"
+                onsuccess={handleSuccess}
+                onsubmit={handleSubmit}
+                onerror={handleError}
+            >
+                <lightning-messages></lightning-messages>
+
+                <lightning-layout multiple-rows>
+                    <!-- Employee -->
+                    <lightning-layout-item size="12" medium-device-size="6" class="slds-p-around_x-small">
+                        <lightning-input-field field-name="Employee__c" required></lightning-input-field>
+                    </lightning-layout-item>
+
+                    <!-- Training Name (custom input, mapped in handleSubmit) -->
+                    <lightning-layout-item size="12" medium-device-size="6" class="slds-p-around_x-small">
+                        <lightning-input
+                            label="Training Name"
+                            value={trainingName}
+                            onchange={handleTrainingNameChange}
+                            onblur={handleTrainingNameBlur}
+                            class={trainingNameClass}
+                            title={trainingNameError}
+                            required
+                        ></lightning-input>
+                        <div class="slds-text-color_error">{trainingNameError}</div>
+                    </lightning-layout-item>
+
+                    <!-- Start Date (custom input, mapped in handleSubmit) -->
+                    <lightning-layout-item size="12" medium-device-size="6" class="slds-p-around_x-small">
+                        <lightning-input
+                            type="date"
+                            label="Start Date"
+                            value={startDate}
+                            onchange={handleStartDateChange}
+                            onblur={handleStartDateBlur}
+                            max={today}
+                            class={startDateClass}
+                            title={startDateError}
+                            required
+                        ></lightning-input>
+                        <div class="slds-text-color_error">{startDateError}</div>
+                    </lightning-layout-item>
+
+                    <!-- End Date (custom input, mapped in handleSubmit) -->
+                    <lightning-layout-item size="12" medium-device-size="6" class="slds-p-around_x-small">
+                        <lightning-input
+                            type="date"
+                            label="End Date"
+                            value={endDate}
+                            onchange={handleEndDateChange}
+                            onblur={handleEndDateBlur}
+                            min={startDate}
+                            class={endDateClass}
+                            title={endDateError}
+                            required
+                        ></lightning-input>
+                        <div class="slds-text-color_error">{endDateError}</div>
+                    </lightning-layout-item>
+
+                    <!-- Assessment Status -->
+                    <lightning-layout-item size="12" medium-device-size="6" class="slds-p-around_x-small">
+                        <lightning-input-field field-name="Assessment_Status__c"></lightning-input-field>
+                    </lightning-layout-item>
+
+                    <!-- Duration -->
+                    <lightning-layout-item size="12" class="slds-p-around_x-small">
+                        <lightning-input-field field-name="Duration_IN_Months__c"></lightning-input-field>
+                    </lightning-layout-item>
+
+                    <!-- Skills -->
+                    <lightning-layout-item size="12" class="slds-p-around_x-small">
+                        <lightning-input-field field-name="Skills__c"></lightning-input-field>
+                    </lightning-layout-item>
+
+                    <!-- Remarks (local only) -->
+                    <lightning-layout-item size="12" class="slds-p-around_x-small">
+                        <lightning-textarea
+                            label="Remarks"
+                            value={remarks}
+                            maxlength="255"
+                            onchange={handleRemarksChange}
+                        ></lightning-textarea>
+                        <div class="slds-text-color_weak">{remarksLength}/255 characters</div>
+                        <div class="slds-text-color_error">{remarksError}</div>
+                    </lightning-layout-item>
+
+                    <!-- Description (mapped in handleSubmit) -->
+                    <lightning-layout-item size="12" class="slds-p-around_x-small">
+                        <lightning-input-rich-text
+                            label="Description"
+                            value={description}
+                            onchange={handleDescriptionChange}
+                            onpaste={handleDescriptionPaste}
+                        ></lightning-input-rich-text>
+                    </lightning-layout-item>
+                </lightning-layout>
+
+                <div class="slds-m-top_medium slds-text-align_right">
+                    <lightning-button
+                        variant="brand"
+                        type="submit"
+                        label="Save and Upload"
+                        disabled={isSubmitting}
+                    ></lightning-button>
+                </div>
+            </lightning-record-edit-form>
+
+            <!-- File Upload only after record is created -->
+            <template if:true={createdRecordId}>
+                <div class="slds-m-top_medium">
+                    <lightning-file-upload
+                        label="Upload Training Documents"
+                        record-id={createdRecordId}
+                        multiple
+                        accept=".pdf,.doc,.docx,.png,.jpg"
+                        onuploadfinished={handleUploadFinished}
+                    ></lightning-file-upload>
+                </div>
+
+                <!-- Quick links for uploaded files -->
+                <template if:true={fileLinks.length}>
+                    <div class="slds-m-top_medium">
+                        <lightning-card title="Uploaded Files">
+                            <div class="slds-p-around_small">
+                                <template for:each={fileLinks} for:item="f">
+                                    <div key={f.Id} class="slds-m-vertical_x-small slds-grid slds-grid_align-spread slds-wrap">
+                                        <div class="slds-truncate">{f.Title}</div>
+                                        <div>
+                                            <lightning-button-menu alternative-text="Actions">
+                                                <lightning-menu-item label="Preview" value={f.Id} data-id={f.Id} onclick={previewFile}></lightning-menu-item>
+                                                <lightning-menu-item label="Download" value={f.Id} data-id={f.Id} onclick={downloadFile}></lightning-menu-item>
+                                            </lightning-button-menu>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </lightning-card>
+                    </div>
+                </template>
+
+                <div class="slds-m-top_medium slds-text-align_right">
+                    <lightning-button variant="neutral" label="Send Email" onclick={sendEmailHandler}></lightning-button>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

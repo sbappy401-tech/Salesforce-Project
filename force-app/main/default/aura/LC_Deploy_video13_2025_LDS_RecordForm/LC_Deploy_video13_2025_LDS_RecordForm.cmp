@@ -1,0 +1,7 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+	<aura:attribute name="myfields" type="String[]" default="['Name','Phone','Industry','Rating']"/>
+    
+   <lightning:card title="LDS -RecordForm">
+       <lightning:recordForm recordId="{!v.recordId}" objectApiName="Account" mode="edit" fields="{!v.myfields}" columns="2"/>
+   </lightning:card>
+</aura:component>
